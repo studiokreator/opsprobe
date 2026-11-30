@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows Keep a Changelog and the project uses Semantic Versioning.
+
+## [1.0.0] - 2026-11-27
+
+### Added
+
+- Fastify 5 TypeScript backend with strict configuration validation and fail-closed production startup.
+- Shared-password authentication, signed session cookies, in-memory session store, idle and absolute expiry, login and session CSRF protection.
+- SPA shell with six views: dashboard, HTTP testing, diagnostics, monitoring, application info and login. Responsive layout, accessible controls and light/dark themes.
+- Inbound-only HTTP testing endpoints: echo, header inspection, delay and allowlisted status simulation with redaction and relative-only redirects.
+- Runtime, memory, CPU, container and reverse-proxy diagnostics endpoints.
+- Prometheus metrics protected by session or bearer token, with request, error and duration metrics plus default process metrics.
+- Security headers, rate limits, request timeouts, body limits and structured Pino logging with redaction.
+- Multi-stage Docker image, non-root runtime, healthcheck and Compose file without published ports.
+- GitHub Actions CI and multi-architecture GHCR release workflows.
+- Unit, integration and security test suites, smoke script and project documentation.

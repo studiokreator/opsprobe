@@ -1,0 +1,35 @@
+name: opsprobe
+
+services:
+  opsprobe:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: opsprobe:local
+    env_file: .env
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    expose:
+      - "3000"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/health/live').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    networks:
+      - opsprobe
+
+networks:
+  opsprobe:
+    driver: bridge

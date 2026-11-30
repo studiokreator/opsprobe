@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="OpsProbe is a self-hosted infrastructure testing and diagnostics tool."
+    />
+    <title>OpsProbe</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <script type="module" src="/assets/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div id="boot" class="boot" role="status" aria-live="polite">
+      <span class="boot__spinner" aria-hidden="true"></span>
+      <span>Loading OpsProbe…</span>
+    </div>
+
+    <section id="login-view" class="login" hidden aria-labelledby="login-title">
+      <div class="login__panel">
+        <div class="brand brand--login">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <div>
+            <p class="brand__name">OpsProbe</p>
+            <p class="brand__tagline">Infrastructure testing &amp; diagnostics</p>
+          </div>
+        </div>
+
+        <h1 id="login-title">Sign in</h1>
+        <p class="muted">
+          This instance is protected by a shared password. Sessions are held in memory and expire
+          after a period of inactivity.
+        </p>
+
+        <form id="login-form" class="form" novalidate>
+          <div class="field">
+            <label for="password">Password</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+              minlength="1"
+              maxlength="1024"
+              spellcheck="false"
+            />
+          </div>
+          <p id="login-error" class="form__error" role="alert" hidden></p>
+          <button id="login-submit" class="button button--primary button--block" type="submit">
+            Sign in
+          </button>
+        </form>
+
+        <p class="login__footer muted">
+          No cookies are used for analytics. See the deployment documentation for security details.
+        </p>
+      </div>
+    </section>
+
+    <div id="app-shell" class="shell" hidden>
+      <div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
+
+      <aside id="app-sidebar" class="sidebar" aria-label="Primary">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <div>
+            <p class="brand__name">OpsProbe</p>
+            <p class="brand__tagline">v<span id="sidebar-version">-</span></p>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Views">
+          <a class="nav__link" href="#/dashboard" data-route="dashboard">
+            <span class="nav__icon" aria-hidden="true">◫</span>
+            <span>Dashboard</span>
+          </a>
+          <a class="nav__link" href="#/http" data-route="http">
+            <span class="nav__icon" aria-hidden="true">⇄</span>
+            <span>HTTP testing</span>
+          </a>
+          <a class="nav__link" href="#/diagnostics" data-route="diagnostics">
+            <span class="nav__icon" aria-hidden="true">◎</span>
+            <span>Diagnostics</span>
+          </a>
+          <a class="nav__link" href="#/monitoring" data-route="monitoring">
+            <span class="nav__icon" aria-hidden="true">▤</span>
+            <span>Monitoring</span>
+          </a>
+          <a class="nav__link" href="#/info" data-route="info">
+            <span class="nav__icon" aria-hidden="true">ⓘ</span>
+            <span>Application info</span>
+          </a>
+        </nav>
+
+        <div class="sidebar__footer">
+          <span id="auth-badge" class="badge badge--ok" hidden>Authenticated</span>
+          <p class="muted small">Stateless · single instance</p>
+          <a class="link small" href="/health/live" target="_blank" rel="noopener noreferrer">
+            Liveness probe
+          </a>
+        </div>
+      </aside>
+
+      <div class="shell__main">
+        <header class="topbar">
+          <div class="topbar__heading">
+            <button
+              id="nav-toggle"
+              class="button button--ghost button--icon nav-toggle"
+              type="button"
+              aria-label="Open navigation menu"
+              aria-controls="app-sidebar"
+              aria-expanded="false"
+            >
+              <span class="nav-toggle__lines" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </span>
+            </button>
+            <div class="topbar__titles">
+              <p class="topbar__eyebrow">OpsProbe</p>
+              <h1 id="page-title" class="topbar__title">Dashboard</h1>
+            </div>
+          </div>
+          <div class="topbar__actions">
+            <button
+              id="theme-toggle"
+              class="button button--ghost button--icon"
+              type="button"
+              aria-label="Toggle color theme"
+              title="Toggle color theme"
+            >
+              <span id="theme-icon" aria-hidden="true">◐</span>
+            </button>
+            <button
+              id="logout-button"
+              class="button button--ghost button--signout"
+              type="button"
+              aria-label="Sign out"
+            >
+              <span class="button__icon" aria-hidden="true">⮕</span>
+              <span class="button__label">Sign out</span>
+            </button>
+          </div>
+        </header>
+
+        <main id="main-content" class="content" tabindex="-1">
+          <div id="view" class="view" aria-live="polite"></div>
+        </main>
+
+        <footer class="footer">
+          <p class="muted small">
+            OpsProbe <span id="footer-version">-</span> ·
+            <a class="link" href="#/info">Build &amp; runtime details</a>
+          </p>
+        </footer>
+      </div>
+    </div>
+
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+    <noscript>
+      <div class="noscript">OpsProbe requires JavaScript to render its interface.</div>
+    </noscript>
+  </body>
+</html>
