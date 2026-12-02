@@ -19,7 +19,7 @@ It is deliberately **stateless**: no database, no filesystem application data, n
 - Strict security headers, CSRF protection, rate limits, request timeouts and input validation.
 - Multi-stage Docker image running as an unprivileged user with a read-only-friendly filesystem.
 - CI with formatting, linting, typechecking, tests, build, Docker build and vulnerability scanning.
-- Multi-architecture GHCR publishing on version tags.
+- Public multi-architecture GHCR image published on version tags.
 - Full TypeScript coverage: backend, tests and browser frontend; the frontend compiles from `web/` to plain ES modules without a framework or bundler.
 
 ## UI preview
@@ -59,6 +59,23 @@ npm run dev
 ```
 
 Open <http://localhost:3000>. Development defaults are fail-closed for password mode, so you must provide `APP_PASSWORD` and `SESSION_SECRET` even locally. To run without authentication for local experimentation only, set `APP_ENV=development` and `AUTH_MODE=disabled`.
+
+### Published image
+
+Multi-architecture images for `linux/amd64` and `linux/arm64` are published to the public GitHub Container Registry on every version tag:
+
+```bash
+docker pull ghcr.io/studiokreator/opsprobe:latest
+docker run --rm -p 127.0.0.1:3000:3000 \
+  -e APP_PASSWORD=<password> \
+  -e SESSION_SECRET=<secret> \
+  -e METRICS_TOKEN=<token> \
+  ghcr.io/studiokreator/opsprobe:latest
+```
+
+The package is public, so pulling needs no registry login. Tags follow SemVer: `X.Y.Z` for each release, `X.Y` for the latest patch of a minor line, and the matching `vX.Y.Z` git tag. Pin one of those instead of `latest` for reproducible deployments. Published images are production builds and report the release version and commit from `GET /api/version`. The development-only `APP_ENV=development` and `AUTH_MODE=disabled` paths do not work there because dev dependencies are pruned.
+
+To build from source instead, use Docker Compose below.
 
 ### Docker Compose
 
