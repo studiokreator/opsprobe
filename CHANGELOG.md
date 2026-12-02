@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows Keep
 
 ## [Unreleased]
 
+### Changed
+
+- `APP_VERSION` is consistently SemVer without a `v` prefix. The release workflow derives it from `package.json`, rejects mismatched git tags, and also tags images with `x.y.z` and `x.y`.
+- `.env.example` no longer sets build metadata, so an `env_file` cannot override the values baked into the image.
 
 ## [1.1.0] - 2026-12-02
 

@@ -14,7 +14,7 @@ The container runs as the unprivileged `node` user, with `read_only: true`, `cap
 
 ## Build metadata
 
-The image can carry build metadata - `APP_VERSION`, `BUILD_ID`, `GIT_COMMIT` and `BUILD_TIMESTAMP` - exposed at `GET /api/version` and in the Application info view. These values are baked into the image at build time; they are not runtime secrets.
+The image can carry build metadata - `APP_VERSION`, `BUILD_ID`, `GIT_COMMIT` and `BUILD_TIMESTAMP` - exposed at `GET /api/version` and in the Application info view. These values are baked into the image at build time; they are not runtime secrets. `APP_VERSION` is a SemVer version without the `v` prefix; the release workflow derives it from `package.json` and refuses a git tag that does not match.
 
 `build.sh` computes them from the source tree:
 
@@ -39,18 +39,18 @@ docker compose build \
   --build-arg BUILD_TIMESTAMP=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 ```
 
-`BUILD_TIMESTAMP` must be an ISO 8601 timestamp or the literal `unknown`; other formats fail startup validation. Do not set it as a runtime environment variable - a value supplied by the deployment platform would override the one baked into the image.
+`BUILD_TIMESTAMP` must be an ISO 8601 timestamp or the literal `unknown`; other formats fail startup validation. Setting `APP_VERSION`, `BUILD_ID`, `GIT_COMMIT` or `BUILD_TIMESTAMP` in `.env` or an `env_file` overrides the values baked into the image at runtime; the example environment leaves them unset for that reason.
 
 ## Releasing
 
-The version is duplicated across `package.json`, `package-lock.json`, `Dockerfile`, `src/config.ts`, `.env.example` and this document. `npm run version:check` verifies that all references match; CI runs it on every push and pull request. If you edit `package.json` by hand, run `npm run version:sync` to propagate the version.
+The version is duplicated across `package.json`, `package-lock.json`, `Dockerfile`, `src/config.ts` and this document. `npm run version:check` verifies that all references match; CI runs it on every push and pull request. If you edit `package.json` by hand, run `npm run version:sync` to propagate the version.
 
 To cut a release:
 
 1. Bump the version: `npm run bump:minor` (or `bump:patch`, `bump:major`). This updates `package.json` and `package-lock.json` through `npm version` and synchronizes the other references. It never commits or tags.
 2. Update `CHANGELOG.md`: replace `## [Unreleased]` with `## [<version>] - <YYYY-MM-DD>` and add a new empty `## [Unreleased]` section.
 3. Review the diff and commit with `chore(release): <version>`.
-4. Tag and push: `git tag v<version> && git push origin v<version>`.
+4. Tag and push: `git tag v<version> && git push origin v<version>`. The tag must be exactly `v<version>` from `package.json`; the release workflow rejects a mismatch.
 5. The pushed tag publishes the multi-architecture image to GHCR through `.github/workflows/release.yml`.
 
 If you forget the steps, run `npm run release:help`.

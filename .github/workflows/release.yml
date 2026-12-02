@@ -16,6 +16,16 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v7
 
+      - name: Resolve version
+        id: version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match package.json version ${version}." >&2
+            exit 1
+          fi
+          echo "value=${version}" >> "$GITHUB_OUTPUT"
+
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
 
@@ -33,7 +43,11 @@ jobs:
           images: ghcr.io/${{ github.repository }}
           tags: |
             type=ref,event=tag
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
             type=raw,value=latest
+          labels: |
+            org.opencontainers.image.version=${{ steps.version.outputs.value }}
 
       - name: Publish multi-architecture image
         uses: docker/build-push-action@v7
@@ -44,8 +58,8 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
-            APP_VERSION=${{ github.ref_name }}
-            BUILD_ID=${{ github.ref_name }}
+            APP_VERSION=${{ steps.version.outputs.value }}
+            BUILD_ID=${{ steps.version.outputs.value }}
             GIT_COMMIT=${{ github.sha }}
             BUILD_TIMESTAMP=${{ github.event.repository.updated_at }}
           cache-from: type=gha

@@ -18,10 +18,6 @@ const targets = [
     group: 2,
   },
   {
-    file: '.env.example',
-    pattern: /^APP_VERSION=(.+)$/dm,
-  },
-  {
     file: 'docs/DEPLOYMENT.md',
     pattern: /--build-arg APP_VERSION=(\S+)/d,
   },

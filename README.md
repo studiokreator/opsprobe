@@ -98,7 +98,7 @@ All configuration comes from environment variables. See [.env.example](.env.exam
 | `REQUEST_TIMEOUT_MS`                          | `15000`                         | Maximum time for a complete request.                                    |
 | `MAX_DELAY_MS`                                | `5000`                          | Hard cap for `/api/delay?ms=`, never above 10000.                       |
 | `LOG_LEVEL`                                   | `info`                          | Pino log level. Secrets and auth headers are redacted.                  |
-| `BUILD_ID` / `GIT_COMMIT` / `BUILD_TIMESTAMP` | `local` / `unknown` / `unknown` | Build metadata shown in the UI and metrics.                             |
+| `BUILD_ID` / `GIT_COMMIT` / `BUILD_TIMESTAMP` | `local` / `unknown` / `unknown` | Build-time metadata baked into the image; shown in the UI and metrics.  |
 | `INSTANCE_ID`                                 | random UUID                     | Per-process instance identifier.                                        |
 
 Generate secrets with:
