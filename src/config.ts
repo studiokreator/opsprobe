@@ -348,7 +348,7 @@ export function loadConfig(env: NodeJS.ProcessEnv): AppConfig {
   const appVersion = parseText(
     env,
     'APP_VERSION',
-    '1.1.0',
+    '1.1.1',
     {
       max: 64,
       pattern: SAFE_VERSION,

@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows Keep
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-02
+
 ### Changed
 
 - `APP_VERSION` is consistently SemVer without a `v` prefix. The release workflow derives it from `package.json`, rejects mismatched git tags, and also tags images with `x.y.z` and `x.y`.
