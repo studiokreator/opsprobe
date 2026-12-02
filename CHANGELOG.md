@@ -8,6 +8,7 @@ All notable changes to this project are documented here. The format follows Keep
 
 - `ALLOW_INSECURE_HTTP` option for plain-HTTP internal deployments. It disables Secure cookies, the `__Host-` cookie prefix, HSTS and the CSP `upgrade-insecure-requests` directive, and defaults to `false`.
 - `insecureHttp` field in `GET /health` and `GET /api/info`.
+- Version tooling: `version:check` and `version:sync` keep every version reference aligned, `bump:patch|minor|major` prepare a release without committing or tagging, and `release:help` prints the release checklist. CI enforces version consistency.
 
 ## [1.0.0] - 2026-11-27
 

@@ -33,7 +33,13 @@
     "test:integration": "vitest run tests/integration",
     "test:security": "vitest run tests/security",
     "test:watch": "vitest",
-    "smoke": "node scripts/smoke.mjs"
+    "smoke": "node scripts/smoke.mjs",
+    "version:check": "node scripts/version.mjs check",
+    "version:sync": "node scripts/version.mjs sync",
+    "release:help": "node scripts/version.mjs help",
+    "bump:patch": "npm version patch --no-git-tag-version && npm run version:sync",
+    "bump:minor": "npm version minor --no-git-tag-version && npm run version:sync",
+    "bump:major": "npm version major --no-git-tag-version && npm run version:sync"
   },
   "dependencies": {
     "@fastify/cookie": "11.1.5",

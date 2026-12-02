@@ -143,6 +143,7 @@ npm run typecheck      # strict TypeScript: backend, tests and web
 npm run test           # builds web assets first, then runs all tests
 npm run build          # backend -> dist/, frontend -> public/assets/
 npm run smoke          # smoke-test a running instance (SMOKE_URL, optional APP_PASSWORD)
+npm run release:help   # print the release checklist
 ```
 
 Toolchain: TypeScript 7 with strict settings, Biome 2 for formatting and linting, Vitest 5 for tests, Vite 8 for test tooling, Pino for structured logs. No ESLint, Prettier or frontend bundler.

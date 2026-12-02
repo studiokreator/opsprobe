@@ -41,6 +41,20 @@ docker compose build \
 
 `BUILD_TIMESTAMP` must be an ISO 8601 timestamp or the literal `unknown`; other formats fail startup validation. Do not set it as a runtime environment variable - a value supplied by the deployment platform would override the one baked into the image.
 
+## Releasing
+
+The version is duplicated across `package.json`, `package-lock.json`, `Dockerfile`, `src/config.ts`, `.env.example` and this document. `npm run version:check` verifies that all references match; CI runs it on every push and pull request. If you edit `package.json` by hand, run `npm run version:sync` to propagate the version.
+
+To cut a release:
+
+1. Bump the version: `npm run bump:minor` (or `bump:patch`, `bump:major`). This updates `package.json` and `package-lock.json` through `npm version` and synchronizes the other references. It never commits or tags.
+2. Update `CHANGELOG.md`: replace `## [Unreleased]` with `## [<version>] - <YYYY-MM-DD>` and add a new empty `## [Unreleased]` section.
+3. Review the diff and commit with `chore(release): <version>`.
+4. Tag and push: `git tag v<version> && git push origin v<version>`.
+5. The pushed tag publishes the multi-architecture image to GHCR through `.github/workflows/release.yml`.
+
+If you forget the steps, run `npm run release:help`.
+
 ## Reverse proxy
 
 Terminate TLS at the proxy and pass the original host and protocol. Example Caddy route:

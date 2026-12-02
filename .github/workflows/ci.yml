@@ -30,6 +30,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Check version references
+        run: npm run version:check
+
       - name: Typecheck
         run: npm run typecheck
 
