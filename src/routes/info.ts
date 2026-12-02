@@ -9,6 +9,7 @@ export function registerInfoRoutes(app: FastifyInstance, deps: AppDependencies):
       version: deps.config.appVersion,
       build: deps.config.build,
       environment: deps.config.appEnv,
+      insecureHttp: deps.config.allowInsecureHttp,
       instanceId: deps.config.instanceId,
       startedAt: new Date(deps.startedAt).toISOString(),
       uptimeSeconds: Math.floor(process.uptime()),

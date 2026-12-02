@@ -98,10 +98,10 @@ function securityHeaders(config: AppConfig): FastifyHelmetOptions {
         styleSrc: ["'self'"],
         connectSrc: ["'self'"],
         workerSrc: ["'none'"],
-        ...(config.isProduction ? { upgradeInsecureRequests: [] } : {}),
+        ...(config.secureCookies ? { upgradeInsecureRequests: [] } : {}),
       },
     },
-    hsts: config.isProduction
+    hsts: config.secureCookies
       ? { maxAge: 31_536_000, includeSubDomains: false, preload: false }
       : false,
     referrerPolicy: { policy: 'no-referrer' },

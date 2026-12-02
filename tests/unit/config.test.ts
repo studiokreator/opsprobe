@@ -172,6 +172,21 @@ describe('loadConfig', () => {
     expect(config.cookieNames.session).toBe('__Host-opsprobe_session');
     expect(config.cookieNames.loginCsrf).toBe('__Host-opsprobe_login_csrf');
     expect(config.isProduction).toBe(true);
+    expect(config.allowInsecureHttp).toBe(false);
+    expect(config.secureCookies).toBe(true);
+  });
+
+  it('disables HTTPS-only hardening when ALLOW_INSECURE_HTTP is enabled', () => {
+    const config = loadConfig({ ...PRODUCTION_ENV, ALLOW_INSECURE_HTTP: 'true' });
+    expect(config.allowInsecureHttp).toBe(true);
+    expect(config.secureCookies).toBe(false);
+    expect(config.cookieNames.session).toBe('opsprobe_session');
+    expect(config.cookieNames.loginCsrf).toBe('opsprobe_login_csrf');
+    expect(config.warnings.join(' ')).toContain('ALLOW_INSECURE_HTTP');
+  });
+
+  it('validates ALLOW_INSECURE_HTTP', () => {
+    expectConfigError({ ...PRODUCTION_ENV, ALLOW_INSECURE_HTTP: 'yes' }, 'ALLOW_INSECURE_HTTP');
   });
 
   it('validates build metadata', () => {

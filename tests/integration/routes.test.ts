@@ -211,12 +211,17 @@ describe('application endpoints', () => {
       status: 'ok',
       authMode: 'password',
       metricsEnabled: true,
+      insecureHttp: false,
       checks: { configuration: 'ok', readiness: 'ready' },
     });
 
     const info = await app.inject({ method: 'GET', url: '/api/info', headers });
     expect(info.statusCode).toBe(200);
-    expect(info.json()).toMatchObject({ name: 'OpsProbe', environment: 'test' });
+    expect(info.json()).toMatchObject({
+      name: 'OpsProbe',
+      environment: 'test',
+      insecureHttp: false,
+    });
     expect(typeof info.json().instanceId).toBe('string');
 
     const version = await app.inject({ method: 'GET', url: '/api/version', headers });
@@ -232,6 +237,18 @@ describe('application endpoints', () => {
     expect(body.container).toHaveProperty('containerized');
     expect(body.proxy).toHaveProperty('ip');
     expect(body.build).toHaveProperty('id');
+  });
+
+  it('reports insecure HTTP mode in health and info', async () => {
+    const { app } = await createApp({ ALLOW_INSECURE_HTTP: 'true' });
+    const session = await signIn(app);
+    const headers = { cookie: session.cookie };
+
+    const health = await app.inject({ method: 'GET', url: '/health', headers });
+    expect(health.json().insecureHttp).toBe(true);
+
+    const info = await app.inject({ method: 'GET', url: '/api/info', headers });
+    expect(info.json().insecureHttp).toBe(true);
   });
 
   it('returns a structured 404 for authenticated unknown routes', async () => {

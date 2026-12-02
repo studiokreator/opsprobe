@@ -114,7 +114,7 @@ export class AuthService {
       path: '/',
       httpOnly: true,
       sameSite: 'lax',
-      secure: this.config.isProduction,
+      secure: this.config.secureCookies,
       maxAge: Math.floor(this.config.sessionAbsoluteTimeoutMs / 1_000),
     };
   }
@@ -124,7 +124,7 @@ export class AuthService {
       path: '/',
       httpOnly: true,
       sameSite: 'lax',
-      secure: this.config.isProduction,
+      secure: this.config.secureCookies,
       maxAge: LOGIN_CSRF_MAX_AGE_SECONDS,
     };
   }
@@ -134,7 +134,7 @@ export class AuthService {
       path: '/',
       httpOnly: true,
       sameSite: 'lax',
-      secure: this.config.isProduction,
+      secure: this.config.secureCookies,
     };
   }
 

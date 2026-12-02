@@ -48,6 +48,35 @@ describe('security headers', () => {
     }
   });
 
+  it('disables HTTPS-only hardening when ALLOW_INSECURE_HTTP=true', async () => {
+    const { app } = await createApp({ APP_ENV: 'production', ALLOW_INSECURE_HTTP: 'true' });
+
+    const response = await app.inject({ method: 'GET', url: '/login' });
+    expect(response.headers['strict-transport-security']).toBeUndefined();
+    expect(response.headers['content-security-policy']).not.toContain('upgrade-insecure-requests');
+
+    const csrf = await app.inject({ method: 'GET', url: '/api/auth/csrf' });
+    const csrfCookie = getSetCookie(csrf.headers['set-cookie'], 'opsprobe_login_csrf');
+    expect(csrfCookie).toBeDefined();
+
+    const login = await app.inject({
+      method: 'POST',
+      url: '/api/auth/login',
+      headers: {
+        cookie: `opsprobe_login_csrf=${csrfCookie}`,
+        'x-csrf-token': csrf.json().csrfToken,
+      },
+      payload: { password: TEST_PASSWORD },
+    });
+    expect(login.statusCode).toBe(200);
+
+    const setCookie = login.headers['set-cookie'];
+    const entries = Array.isArray(setCookie) ? setCookie : [setCookie ?? ''];
+    const sessionCookie = entries.find((entry) => entry.startsWith('opsprobe_session='));
+    expect(sessionCookie).toBeDefined();
+    expect(sessionCookie).not.toContain('Secure');
+  });
+
   it('enables HSTS and upgrade-insecure-requests in production only', async () => {
     const production = await createApp({ APP_ENV: 'production' });
     const productionResponse = await production.app.inject({ method: 'GET', url: '/login' });

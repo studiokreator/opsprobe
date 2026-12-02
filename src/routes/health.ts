@@ -24,6 +24,7 @@ export function registerHealthRoutes(app: FastifyInstance, deps: AppDependencies
       environment: deps.config.appEnv,
       authMode: deps.config.authMode,
       metricsEnabled: deps.config.metricsEnabled,
+      insecureHttp: deps.config.allowInsecureHttp,
       checks: {
         configuration: 'ok',
         readiness: deps.readiness.shuttingDown ? 'not_ready' : 'ready',

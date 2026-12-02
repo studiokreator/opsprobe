@@ -33,6 +33,8 @@ export interface AppConfig {
   sessionAbsoluteTimeoutMs: number;
   metricsEnabled: boolean;
   metricsToken: string | null;
+  allowInsecureHttp: boolean;
+  secureCookies: boolean;
   trustProxy: TrustProxyConfig;
   requestTimeoutMs: number;
   maxDelayMs: number;
@@ -326,6 +328,14 @@ export function loadConfig(env: NodeJS.ProcessEnv): AppConfig {
     );
   }
 
+  const allowInsecureHttp = parseBoolean(env, 'ALLOW_INSECURE_HTTP', false, issues);
+  if (allowInsecureHttp) {
+    warnings.push(
+      'ALLOW_INSECURE_HTTP=true disables Secure cookies, the __Host- prefix, HSTS and upgrade-insecure-requests. Serve over plain HTTP only on a trusted network.',
+    );
+  }
+  const secureCookies = isProduction && !allowInsecureHttp;
+
   const trustProxy = parseTrustProxy(env.TRUST_PROXY, issues);
   if (trustProxy === true) {
     warnings.push(
@@ -408,6 +418,8 @@ export function loadConfig(env: NodeJS.ProcessEnv): AppConfig {
     sessionAbsoluteTimeoutMs,
     metricsEnabled,
     metricsToken,
+    allowInsecureHttp,
+    secureCookies,
     trustProxy,
     requestTimeoutMs,
     maxDelayMs,
@@ -419,8 +431,8 @@ export function loadConfig(env: NodeJS.ProcessEnv): AppConfig {
     },
     instanceId,
     cookieNames: {
-      session: isProduction ? '__Host-opsprobe_session' : 'opsprobe_session',
-      loginCsrf: isProduction ? '__Host-opsprobe_login_csrf' : 'opsprobe_login_csrf',
+      session: secureCookies ? '__Host-opsprobe_session' : 'opsprobe_session',
+      loginCsrf: secureCookies ? '__Host-opsprobe_login_csrf' : 'opsprobe_login_csrf',
     },
     warnings,
   };

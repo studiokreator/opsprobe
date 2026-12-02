@@ -14,7 +14,7 @@ The container runs as the unprivileged `node` user, with `read_only: true`, `cap
 
 ## Build metadata
 
-The image can carry build metadata — `APP_VERSION`, `BUILD_ID`, `GIT_COMMIT` and `BUILD_TIMESTAMP` — exposed at `GET /api/version` and in the Application info view. These values are baked into the image at build time; they are not runtime secrets.
+The image can carry build metadata - `APP_VERSION`, `BUILD_ID`, `GIT_COMMIT` and `BUILD_TIMESTAMP` - exposed at `GET /api/version` and in the Application info view. These values are baked into the image at build time; they are not runtime secrets.
 
 `build.sh` computes them from the source tree:
 
@@ -39,7 +39,7 @@ docker compose build \
   --build-arg BUILD_TIMESTAMP=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 ```
 
-`BUILD_TIMESTAMP` must be an ISO 8601 timestamp or the literal `unknown`; other formats fail startup validation. Do not set it as a runtime environment variable — a value supplied by the deployment platform would override the one baked into the image.
+`BUILD_TIMESTAMP` must be an ISO 8601 timestamp or the literal `unknown`; other formats fail startup validation. Do not set it as a runtime environment variable - a value supplied by the deployment platform would override the one baked into the image.
 
 ## Reverse proxy
 
@@ -65,6 +65,24 @@ location / {
 Set `TRUST_PROXY` to the number of trusted hops or a comma-separated list of proxy IPs/CIDRs. Do not use `TRUST_PROXY=true` on an edge service: it trusts client-supplied forwarding headers.
 
 Production cookies are `Secure`, `HttpOnly`, `SameSite=Lax` and use the `__Host-` prefix, so HTTPS is required for browser sessions.
+
+## Plain HTTP / internal deployments
+
+OpsProbe never terminates TLS itself; TLS is always provided by a proxy or ingress. If the browser-facing endpoint has no HTTPS at all - for example a service exposed only inside a Kubernetes cluster, a private network or a service mesh without TLS termination - set:
+
+```dotenv
+ALLOW_INSECURE_HTTP=true
+```
+
+This disables `Secure` cookies, the `__Host-` cookie prefix, HSTS and the CSP `upgrade-insecure-requests` directive. Without it, login over `http://` fails because browsers reject `Secure` and `__Host-` cookies on insecure origins.
+
+The flag defaults to `false` and should stay off whenever HTTPS is available: with it enabled, the password and session cookie travel in plaintext and can be read by anyone on the network path. Use it only on a trusted network, and prefer a service mesh or mTLS sidecar for anything wider.
+
+Notes:
+
+- Keep `TRUST_PROXY` configured when a proxy forwards requests; the flag only changes browser-facing hardening.
+- Browsers that already received an HSTS policy for the host keep forcing HTTPS until its `max-age` expires, even after the flag is enabled. Use a host that was never served with HSTS, or wait for the policy to expire.
+- `GET /health` and `GET /api/info` report `insecureHttp: true` so operators can detect the setting.
 
 ## Secrets
 

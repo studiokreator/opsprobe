@@ -94,6 +94,7 @@ All configuration comes from environment variables. See [.env.example](.env.exam
 | `ENABLE_METRICS`                              | `true`                          | Enables `/metrics`.                                                     |
 | `METRICS_TOKEN`                               | -                               | Required in production when metrics are enabled; minimum 32 characters. |
 | `TRUST_PROXY`                                 | `false`                         | Hop count, trusted IP/CIDR list, `true`, or `false`.                    |
+| `ALLOW_INSECURE_HTTP`                         | `false`                         | Disable HTTPS-only hardening for plain-HTTP internal deployments.       |
 | `REQUEST_TIMEOUT_MS`                          | `15000`                         | Maximum time for a complete request.                                    |
 | `MAX_DELAY_MS`                                | `5000`                          | Hard cap for `/api/delay?ms=`, never above 10000.                       |
 | `LOG_LEVEL`                                   | `info`                          | Pino log level. Secrets and auth headers are redacted.                  |

@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented here. The format follows Keep a Changelog and the project uses Semantic Versioning.
 
+## [Unreleased]
+
+### Added
+
+- `ALLOW_INSECURE_HTTP` option for plain-HTTP internal deployments. It disables Secure cookies, the `__Host-` cookie prefix, HSTS and the CSP `upgrade-insecure-requests` directive, and defaults to `false`.
+- `insecureHttp` field in `GET /health` and `GET /api/info`.
+
 ## [1.0.0] - 2026-11-27
 
 ### Added
