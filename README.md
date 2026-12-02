@@ -1,5 +1,10 @@
 # <img src="public/favicon.svg" alt="" width="32" align="top" /> OpsProbe
 
+[![CI](https://github.com/studiokreator/opsprobe/actions/workflows/ci.yml/badge.svg)](https://github.com/studiokreator/opsprobe/actions/workflows/ci.yml)
+[![Latest tag](https://img.shields.io/github/v/tag/studiokreator/opsprobe?sort=semver)](https://github.com/studiokreator/opsprobe/tags)
+[![License](https://img.shields.io/github/license/studiokreator/opsprobe)](LICENSE)
+[![GHCR](https://img.shields.io/badge/ghcr.io-opsprobe-2496ED?logo=github&logoColor=white)](https://github.com/studiokreator/opsprobe/pkgs/container/opsprobe)
+
 OpsProbe is a lightweight, self-hosted tool for testing and diagnosing inbound HTTP infrastructure. It answers questions such as: what headers did my proxy forward, how does my load balancer handle a delayed response, is my container healthy, and what does the runtime look like right now?
 
 It is deliberately **stateless**: no database, no filesystem application data, no Redis, no persistent volumes. All state is process-local and disappears on restart.
