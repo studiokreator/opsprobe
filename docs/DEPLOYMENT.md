@@ -33,7 +33,7 @@ Building directly without the script requires passing the arguments explicitly:
 
 ```bash
 docker compose build \
-  --build-arg APP_VERSION=1.0.0 \
+  --build-arg APP_VERSION=1.1.0 \
   --build-arg BUILD_ID=<sha> \
   --build-arg GIT_COMMIT=<sha> \
   --build-arg BUILD_TIMESTAMP=$(date -u +%Y-%m-%dT%H:%M:%SZ)

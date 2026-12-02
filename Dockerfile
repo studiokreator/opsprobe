@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 
 # Global build args (available to all stages)
-ARG APP_VERSION=1.0.0
+ARG APP_VERSION=1.1.0
 ARG BUILD_ID=local
 ARG GIT_COMMIT=unknown
 ARG BUILD_TIMESTAMP=unknown

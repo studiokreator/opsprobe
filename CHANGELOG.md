@@ -4,6 +4,9 @@ All notable changes to this project are documented here. The format follows Keep
 
 ## [Unreleased]
 
+
+## [1.1.0] - 2026-12-02
+
 ### Added
 
 - `ALLOW_INSECURE_HTTP` option for plain-HTTP internal deployments. It disables Secure cookies, the `__Host-` cookie prefix, HSTS and the CSP `upgrade-insecure-requests` directive, and defaults to `false`.
